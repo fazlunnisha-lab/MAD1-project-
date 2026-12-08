@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h3 class="mb-3">Examiner Dashboard</h3>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="stat">{{ exams|length }}</div>Assigned exams</div></div></div>
+  <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="stat">{{ slots|length }}</div>Slots created</div></div></div>
+  <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="stat">{{ booked_students }}</div>Students booked</div></div></div>
+  <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="stat">{{ pending }}</div>Pending evaluations</div></div></div>
+</div>
+<div class="card mb-4"><div class="card-body"><h5>Assigned examinations</h5>
+<table class="table mb-0"><tr><th>Name</th><th>Type</th><th>Status</th><th>Slot creation period</th></tr>
+  {% for e in exams %}<tr><td>{{ e.name }}</td><td>{{ e.exam_type }}</td><td>{{ e.status }}</td>
+    <td>{{ e.slot_start or '-' }} to {{ e.slot_end or '-' }}</td></tr>
+  {% else %}<tr><td colspan="4" class="text-muted">No examinations assigned yet.</td></tr>{% endfor %}</table></div></div>
+<div class="card"><div class="card-body"><div class="d-flex justify-content-between"><h5>My slots</h5>
+  <a class="btn btn-sm btn-primary" href="{{ url_for('examiner_routes.manage_slots') }}">Manage slots</a></div>
+<table class="table mb-0"><tr><th>Examination</th><th>Date</th><th>Time</th><th>Booked</th><th></th></tr>
+  {% for s in slots %}<tr><td>{{ s.exam.name }}</td><td>{{ s.date }}</td><td>{{ s.start_time }} - {{ s.end_time }}</td>
+    <td>{{ s.booked_count() }} / {{ s.capacity }}</td>
+    <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('examiner_routes.slot_students', slot_id=s.id) }}">Students</a></td></tr>
+  {% else %}<tr><td colspan="5" class="text-muted">No slots yet.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}
