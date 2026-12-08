@@ -1,0 +1,34 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h3 class="mb-3">Welcome, {{ current_user.student_profile.name }}</h3>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="stat">{{ open_exams|length }}</div>Open examinations</div></div></div>
+  <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="stat">{{ open_slots|length }}</div>Available slots</div></div></div>
+  <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="stat">{{ booked|length }}</div>Booked slots</div></div></div>
+  <div class="col-md-3"><div class="card text-center"><div class="card-body"><div class="stat">{{ results|length }}</div>Published results</div></div></div>
+</div>
+<div class="card mb-4"><div class="card-body"><h5>Upcoming examinations</h5>
+<table class="table mb-0"><tr><th>Examination</th><th>Date</th><th>Time</th><th>Examiner</th></tr>
+  {% for b in upcoming %}<tr><td>{{ b.slot.exam.name }}</td><td>{{ b.slot.date }}</td><td>{{ b.slot.start_time }}</td><td>{{ b.slot.examiner.name }}</td></tr>
+  {% else %}<tr><td colspan="4" class="text-muted">Nothing booked yet.</td></tr>{% endfor %}</table></div></div>
+<div class="card"><div class="card-body"><h5>Examinations open for booking</h5>
+<table class="table mb-0"><tr><th>Name</th><th>Type</th><th>Booking ends</th><th></th></tr>
+  {% for e in open_exams %}<tr><td>{{ e.name }}</td><td>{{ e.exam_type }}</td><td>{{ e.book_end or '-' }}</td>
+    <td><a class="btn btn-sm btn-primary" href="{{ url_for('student_routes.select_slot', exam_id=e.id) }}">View slots</a></td></tr>
+  {% else %}<tr><td colspan="4" class="text-muted">None right now.</td></tr>{% endfor %}</table></div></div>
+<div class="card mt-4"><div class="card-body"><h5>Available examination slots</h5>
+<table class="table mb-0"><tr><th>Examination</th><th>Date</th><th>Time</th><th>Examiner</th><th>Seats left</th><th></th></tr>
+  {% for s in open_slots %}<tr><td>{{ s.exam.name }}</td><td>{{ s.date }}</td><td>{{ s.start_time }} - {{ s.end_time }}</td>
+    <td>{{ s.examiner.name }}</td><td>{{ s.seats_left() }}</td>
+    <td><form method="post" action="{{ url_for('student_routes.confirm_booking', slot_id=s.id) }}">
+      <button class="btn btn-sm btn-primary">Book</button></form></td></tr>
+  {% else %}<tr><td colspan="6" class="text-muted">No slots available right now.</td></tr>{% endfor %}</table></div></div>
+<div class="card mt-4"><div class="card-body"><h5>My booked slots</h5>
+<table class="table mb-0"><tr><th>Examination</th><th>Date</th><th>Time</th><th>Status</th></tr>
+  {% for b in booked %}<tr><td>{{ b.slot.exam.name }}</td><td>{{ b.slot.date }}</td><td>{{ b.slot.start_time }}</td><td>{{ b.status }}</td></tr>
+  {% else %}<tr><td colspan="4" class="text-muted">No active bookings.</td></tr>{% endfor %}</table></div></div>
+<div class="card mt-4"><div class="card-body"><h5>Published results</h5>
+<table class="table mb-0"><tr><th>Examination</th><th>Marks</th><th>Remarks</th></tr>
+  {% for b in results %}<tr><td>{{ b.slot.exam.name }}</td><td>{{ b.total }} / {{ b.slot.exam.max_marks }}</td><td>{{ b.remarks or '-' }}</td></tr>
+  {% else %}<tr><td colspan="3" class="text-muted">No results yet.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}
