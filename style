@@ -1,0 +1,39 @@
+/* style.css - colours and look for the whole website */
+:root { --main: #4f46e5; --dark: #3730a3; --light: #eef2ff; }
+
+body { background: #f3f4fb; font-family: 'Segoe UI', Arial, sans-serif; min-height: 100vh; }
+a { color: var(--main); }
+h3, h4, h5 { color: var(--dark); }
+
+/* navbar */
+.navbar { background: linear-gradient(90deg, #4f46e5, #7c3aed) !important; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.navbar-brand { font-weight: 700; letter-spacing: 1px; }
+.navbar .nav-link { color: rgba(255,255,255,.85); border-radius: 6px; }
+.navbar .nav-link:hover { background: rgba(255,255,255,.18); color: #fff; }
+
+/* cards */
+.card { border: 0; border-top: 4px solid var(--main); border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+
+/* buttons */
+.btn-primary { background: var(--main); border-color: var(--main); }
+.btn-primary:hover { background: var(--dark); border-color: var(--dark); }
+.btn-outline-primary { color: var(--main); border-color: var(--main); }
+.btn-outline-primary:hover { background: var(--main); border-color: var(--main); }
+
+/* tables */
+.table th { background: var(--light); color: var(--dark); }
+.table tr:hover td { background: #f5f3ff; }
+
+/* dashboard number boxes (each box gets its own colour) */
+.stat { font-size: 2rem; font-weight: 700; color: var(--main); }
+.row > div:nth-child(2) .stat { color: #0ea5e9; }
+.row > div:nth-child(3) .stat { color: #10b981; }
+.row > div:nth-child(4) .stat { color: #f59e0b; }
+.row > div:nth-child(5) .stat { color: #ec4899; }
+.row > div:nth-child(6) .stat { color: #8b5cf6; }
+
+/* forms, messages, small things */
+.form-control:focus, .form-select:focus { border-color: var(--main); box-shadow: 0 0 0 .2rem rgba(79,70,229,.2); }
+.alert-info { background: var(--light); border: 0; border-left: 5px solid var(--main); color: var(--dark); }
+summary { cursor: pointer; color: var(--main); font-weight: 500; }
+footer { margin-top: 30px; }
